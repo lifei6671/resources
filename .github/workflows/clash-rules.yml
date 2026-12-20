@@ -1,0 +1,55 @@
+name: Generate Clash rules
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'Loon/ios_rule_script/**'
+      - 'scripts/generate_clash_rules.py'
+      - 'scripts/test_generate_clash_rules.py'
+      - '.github/workflows/clash-rules.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-clash-rules
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+
+      - name: Test and publish rule providers
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            python3 -B -m unittest discover -s scripts -p 'test_generate_clash_rules.py'
+            python3 scripts/generate_clash_rules.py
+            git add -A -- clash/ios_rule_script
+            if git diff --cached --quiet; then
+              echo "Clash rules are up to date."
+              exit 0
+            fi
+            base=$(git rev-parse HEAD)
+            git commit -m "Update Clash rule providers"
+            if git push origin HEAD:master; then
+              exit 0
+            fi
+
+            # If master advanced, regenerate from its new sources instead of rebasing stale YAML.
+            git fetch --depth=1 origin master
+            if [[ $(git rev-parse FETCH_HEAD) == "$base" || $attempt == 3 ]]; then
+              exit 1
+            fi
+            git switch --detach FETCH_HEAD
+          done
