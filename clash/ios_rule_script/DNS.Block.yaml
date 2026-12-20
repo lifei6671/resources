@@ -1,0 +1,10 @@
+# Generated from Loon/ios_rule_script by scripts/generate_clash_rules.py
+payload:
+  - "DOMAIN-SUFFIX,a.bdydns.com"
+  - "DOMAIN-SUFFIX,jomodns.com"
+  - "DOMAIN-SUFFIX,yyrisk-httpproxy.yy.com"
+  - "DOMAIN,union-httpdns.gslb.yy.com"
+  - "DOMAIN,ipv6.shuzilm.cn"
+  - "DOMAIN,ipv4.shuzilm.cn"
+  - "DOMAIN,dns.weixin.qq.com"
+  - "IP-CIDR,180.76.76.0/24"

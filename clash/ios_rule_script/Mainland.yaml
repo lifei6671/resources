@@ -1,0 +1,17 @@
+# Generated from Loon/ios_rule_script by scripts/generate_clash_rules.py
+payload:
+  - "DOMAIN-SUFFIX,baidu.com"
+  - "DOMAIN-SUFFIX,163.com"
+  - "DOMAIN-SUFFIX,qq.com"
+  - "DOMAIN-SUFFIX,baidu-int.com"
+  - "DOMAIN-SUFFIX,disign.me"
+  - "DOMAIN-SUFFIX,iminho.me"
+  - "DOMAIN-SUFFIX,douyinvod.com"
+  - "DOMAIN-SUFFIX,snssdk.com"
+  - "DOMAIN-SUFFIX,amemv.com"
+  - "DOMAIN-SUFFIX,douyinpic.com"
+  - "DOMAIN-SUFFIX,pstatp.com"
+  - "DOMAIN-SUFFIX,douyinstatic.com"
+  - "DOMAIN-SUFFIX,zjcdn.com"
+  - "DOMAIN-SUFFIX,douyincdn.com"
+  - "DOMAIN-SUFFIX,zijieapi.com"
